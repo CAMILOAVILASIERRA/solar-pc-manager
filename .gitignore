@@ -1,0 +1,9 @@
+# Node
+node_modules/
+dist/
+dist-electron/
+*.log
+
+# System
+.DS_Store
+Thumbs.db

@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply bg-surface-dark text-white;
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-panel-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-panel-500;
+}
+
+/* Glass Effect */
+.glass {
+  @apply bg-white/10 backdrop-blur-lg border border-white/20;
+}
+
+.glass-dark {
+  @apply bg-black/20 backdrop-blur-lg border border-white/10;
+}
+
+/* Gradient Backgrounds */
+.bg-solar-gradient {
+  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+}
+
+.bg-eco-gradient {
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+}
+
+.bg-ocean-gradient {
+  background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+}
+
+.bg-dark-gradient {
+  background: linear-gradient(180deg, #1E1E1E 0%, #0A0A0A 100%);
+}
+
+/* Card Hover Effects */
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  @apply transform -translate-y-1 shadow-card-hover;
+}
+
+/* Text Gradients */
+.text-solar-gradient {
+  @apply bg-clip-text text-transparent;
+  background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+}
+
+.text-eco-gradient {
+  @apply bg-clip-text text-transparent;
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply px-6 py-3 bg-solar-gradient text-white font-semibold rounded-xl;
+  @apply hover:shadow-solar-lg hover:scale-105 transition-all duration-200;
+  @apply active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-panel-gradient text-white font-semibold rounded-xl;
+  @apply hover:shadow-lg hover:scale-105 transition-all duration-200;
+  @apply active:scale-95;
+}
+
+.btn-ghost {
+  @apply px-4 py-2 text-panel-300 hover:text-white hover:bg-white/10;
+  @apply rounded-lg transition-all duration-200;
+}
+
+/* Input Styles */
+.input-field {
+  @apply w-full px-4 py-3 bg-surface-cardDark border border-panel-700;
+  @apply rounded-xl text-white placeholder-panel-400;
+  @apply focus:outline-none focus:border-solar-500 focus:ring-2 focus:ring-solar-500/20;
+  @apply transition-all duration-200;
+}
+
+/* Animation Classes */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Status Badge Colors */
+.status-new {
+  @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
+}
+
+.status-progress {
+  @apply bg-panel-500/20 text-panel-400 border border-panel-500/30;
+}
+
+.status-completed {
+  @apply bg-eco-500/20 text-eco-400 border border-eco-500/30;
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply h-2 bg-panel-800 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-solar-gradient rounded-full;
+  transition: width 0.5s ease-out;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 text-sm bg-panel-800 text-white rounded-lg;
+  @apply shadow-lg opacity-0 invisible transition-all duration-200;
+}
+
+.tooltip-trigger:hover .tooltip {
+  @apply opacity-100 visible;
+}
